@@ -15,8 +15,14 @@ def get_parser():
     parser.add_argument(
         "--video_length",
         type=int,
-        default=200,
+        default=300,
         help="Length of the recorded video (in steps).",
+    )
+    parser.add_argument(
+        "--video_interval",
+        type=int,
+        default=2000,
+        help="Interval between video recordings (in environment steps).",
     )
     parser.add_argument(
         "--disable_fabric",
@@ -81,6 +87,30 @@ def get_parser():
     )
     parser.add_argument(
         "--obs_embeding_dims", type=int, default=64, help="Observation embeding dims."
+    )
+    parser.add_argument(
+        "--resume", type=str, default=None, help="Path to checkpoint (.pt) to resume training from."
+    )
+    parser.add_argument(
+        "--warmup",
+        action="store_true",
+        default=False,
+        help="Run Behavior Cloning (BC) pre-training loop before PPO training.",
+    )
+    parser.add_argument(
+        "--warmup_steps",
+        type=int,
+        default=1000,
+        help="Number of BC warmup gradient steps.",
+    )
+    parser.add_argument(
+        "--warmup_inner_q_scale",
+        type=float,
+        default=1.5,
+        help=(
+            "BC warmup: extrapolation scale for inner_q target along outer_q→inner_q direction. "
+            "1.0 = actual inner_q; >1.0 = grip harder beyond inner_q (e.g. 1.5 = 50%% further)."
+        ),
     )
     return parser
 

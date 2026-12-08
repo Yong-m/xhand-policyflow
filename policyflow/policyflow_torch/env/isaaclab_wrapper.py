@@ -84,9 +84,9 @@ class IsaacLabEnvWrapper(Wrapper):
             }
         else:
             observations_dict = {
-                "actor_observations": obs_dict["policy"],
+                "actor_observations": obs_dict["policy"].clone(),
                 "critic_observations": (
-                    obs_dict["critic"] if "critic" in obs_dict else obs_dict["policy"]
+                    obs_dict["critic"].clone() if "critic" in obs_dict else obs_dict["policy"].clone()
                 ),
             }
 
@@ -141,9 +141,9 @@ class IsaacLabEnvWrapper(Wrapper):
             }
         else:
             observations_dict = {
-                "actor_observations": obs_dict["policy"],
+                "actor_observations": obs_dict["policy"].clone(),
                 "critic_observations": (
-                    obs_dict["critic"] if "critic" in obs_dict else obs_dict["policy"]
+                    obs_dict["critic"].clone() if "critic" in obs_dict else obs_dict["policy"].clone()
                 ),
             }
         return observations_dict, env_info
